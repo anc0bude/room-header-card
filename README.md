@@ -42,7 +42,7 @@ card:                                      # optional: Karte im selben Kasten
 |---|---|
 | `name` | Raumname (Pflicht) |
 | `icon` | Symbol des Raums, Standard `mdi:home` |
-| `climate` | Heizung; zeigt `current_temperature`, orange bei `hvac_action: heating` |
+| `climate` | Optional. Heizung; zeigt `current_temperature`, orange bei `hvac_action: heating`. Ohne `climate` und `temperature` zeigt der Kopf keine Temperatur (z. B. für Themen-Karten) |
 | `temperature` | Temperatursensor, falls kein `climate` vorhanden |
 | `ac` | Klimaanlage (eigenes Symbol, Farbe nach Modus); Entität oder Liste |
 | `windows` | Liste mit `entity`, `entity` (offen/zu), `kind` (`window`, `door`, `roof`), `name`, `icon`, `lock`, `lock_icon`; es werden höchstens vier angezeigt |

@@ -6,7 +6,7 @@
  * type: custom:room-header-card
  * name: Wohnzimmer
  * icon: mdi:sofa
- * climate: climate.wohnzimmer_heizung        # Heizung: Temperatur-Anzeige, Tippen öffnet Dialog
+ * climate: climate.wohnzimmer_heizung        # optional: Heizung, Temperatur-Anzeige, Tippen öffnet Dialog; ohne climate/temperature erscheint keine Temperatur
  * temperature: sensor.garage_temperatur        # optional statt climate: reiner Temperatursensor (z. B. Präsenzmelder)
  * ac: climate.wohnzimmer_klima                  # optional: Klimaanlage (eigenes Symbol, Farbe nach Modus); auch Liste möglich
  * windows:                                     # max. 4
@@ -53,6 +53,7 @@ class RoomHeaderCard extends HTMLElement {
           .name{flex:1;min-width:0;font-weight:500;font-size:1.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
           .badge{display:flex;align-items:center;gap:4px;cursor:pointer;font-variant-numeric:tabular-nums;flex:none}
           .badge ha-icon{--mdc-icon-size:20px}
+          .badge[hidden]{display:none}   /* display:flex oben würde das Attribut hidden sonst aufheben (leeres Thermometer ohne climate/temperature) */
           .win{color:var(--error-color,#db4437)}
           .win.unlocked{color:var(--warning-color,#ffa600)}
           .temp{color:var(--primary-text-color)}
