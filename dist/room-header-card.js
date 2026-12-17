@@ -32,7 +32,7 @@ class RoomHeaderCard extends HTMLElement {
       this._config.windows = this._config.windows.slice(0, MAX_WINDOWS);
     }
     this._built = false;
-    this._build();
+    this._ready = this._build();
   }
 
   set hass(hass) {
@@ -41,7 +41,12 @@ class RoomHeaderCard extends HTMLElement {
     this._update();
   }
 
-  getCardSize() { return 1 + (this._inner?.getCardSize?.() ?? 0); }
+  // HA fragt die Höhe gleich nach dem Anlegen ab: erst den Aufbau abwarten, sonst zählt jede Karte als eine Zeile
+  // und die automatische Verteilung stapelt lange Karten in derselben Spalte.
+  async getCardSize() {
+    await this._ready;
+    return 1 + (Number(await this._inner?.getCardSize?.()) || 0);
+  }
 
   async _build() {
     if (!this._config) return;
